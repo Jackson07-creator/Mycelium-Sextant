@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#02090e">
+
+    <title>MYCELIUM SEXTANT — REBIRTH</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main id="gameShell">
+
+    <!-- GAME CANVAS -->
+    <canvas id="game"></canvas>
+
+    <!-- TOP HUD -->
+    <header class="hud">
+
+        <div class="brand">
+            <div class="brandMark">✦</div>
+            <div>
+                <h1>MYCELIUM <span>SEXTANT</span></h1>
+                <small>THE REBIRTH PROTOCOL</small>
+            </div>
+        </div>
+
+        <div class="missionInfo">
+            <small>EXPEDITION</small>
+            <strong id="missionName">01 / THE FORGOTTEN GROVE</strong>
+        </div>
+
+        <div class="hudRight">
+
+            <div class="hudStat">
+                <small>ENERGY</small>
+                <strong id="energy">100%</strong>
+            </div>
+
+            <div class="hudStat">
+                <small>RELICS</small>
+                <strong id="relics">0 / 3</strong>
+            </div>
+
+            <div class="hudStat">
+                <small>ALIGNMENT</small>
+                <strong id="alignment">UNSTABLE</strong>
+            </div>
+
+            <button id="pauseButton"
+                    class="iconButton"
+                    type="button"
+                    aria-label="Pause game">Ⅱ</button>
+
+        </div>
+    </header>
+
+    <!-- LEFT MISSION OBJECTIVE -->
+    <section class="missionPanel">
+
+        <div class="eyebrow">CURRENT OBJECTIVE</div>
+
+        <h2 id="objective">
+            Awaken the ancient light towers
+        </h2>
+
+        <p id="objectiveText">
+            Select the mirrors and redirect the energy beam
+            into all three dormant towers.
+        </p>
+
+        <div class="progressTrack">
+            <div id="objectiveProgress"></div>
+        </div>
+
+        <small id="objectiveCount">
+            0 / 3 TARGETS ACTIVATED
+        </small>
+
+    </section>
+
+    <!-- RIGHT MISSION WALKTHROUGH -->
+    <aside class="stepPanel" id="stepPanel">
+
+        <div class="stepHeader">
+            <span>MISSION WALKTHROUGH</span>
+            <span class="stepNumber" id="stepNumber">01 / 04</span>
+        </div>
+
+        <h3 id="stepMissionTitle">
+            THE FORGOTTEN GROVE
+        </h3>
+
+        <div id="missionSteps">
+
+            <div class="missionStep active" id="step0">
+                <span class="stepCircle">1</span>
+                <span>Locate the energy source</span>
+            </div>
+
+            <div class="missionStep" id="step1">
+                <span class="stepCircle">2</span>
+                <span>Select the first mirror</span>
+            </div>
+
+            <div class="missionStep" id="step2">
+                <span class="stepCircle">3</span>
+                <span>Align and activate the towers</span>
+            </div>
+
+            <div class="missionStep" id="step3">
+                <span class="stepCircle">4</span>
+                <span>Unlock the ancient gateway</span>
+            </div>
+
+        </div>
+
+        <div class="stepFooter" id="stepFooter">
+            NEXT: LOCATE THE ENERGY SOURCE
+        </div>
+
+    </aside>
+
+    <!-- AIMING CROSSHAIR -->
+    <div class="crosshair" id="crosshair"></div>
+
+    <!-- BOTTOM CONTROLS -->
+    <footer class="bottomHud">
+
+        <div class="controlHint">
+
+            <span>
+                <kbd>A</kbd>
+                <kbd>D</kbd>
+                ROTATE MIRROR
+            </span>
+
+            <span>
+                <kbd>CLICK</kbd>
+                SELECT MIRROR
+            </span>
+
+            <span>
+                <kbd>SPACE</kbd>
+                EMIT BEAM
+            </span>
+
+            <span>
+                <kbd>P</kbd>
+                PAUSE
+            </span>
+
+            <span>
+                <kbd>R</kbd>
+                RESTART
+            </span>
+
+            <span>
+                <kbd>M</kbd>
+                AUDIO
+            </span>
+
+        </div>
+
+        <div class="audioLabel" id="audioLabel">
+            ♪ AUDIO ON
+        </div>
+
+    </footer>
+
+    <!-- START / PAUSE / MISSION COMPLETE OVERLAY -->
+    <section class="overlay" id="overlay">
+
+        <div class="overlayCard">
+
+            <div class="overline" id="overlayEyebrow">
+                AN ORIGINAL ADVENTURE
+            </div>
+
+            <div class="logoSymbol">✧</div>
+
+            <h2 id="overlayTitle">
+                MYCELIUM
+                <br>
+                <span>SEXTANT</span>
+            </h2>
+
+            <p id="overlayText">
+                Beneath the forgotten world, an ancient network
+                is dying. Restore its light. Discover what sleeps
+                beneath the roots.
+            </p>
+
+            <button id="startButton" type="button">
+                BEGIN EXPEDITION
+                <span>→</span>
+            </button>
+
+            <div class="overlayFoot">
+                THREE MISSIONS · ONE ANCIENT SECRET
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GAME NOTIFICATIONS -->
+    <div id="toast"
+         class="toast"
+         aria-live="polite">
+    </div>
+
+</main>
+
+<!-- GAME ENGINE -->
+<script src="game.js"></script>
+
+</body>
+</html>
